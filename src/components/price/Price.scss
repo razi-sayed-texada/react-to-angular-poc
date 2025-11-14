@@ -1,0 +1,92 @@
+@use "../../css/vars" as *;
+
+.tui-price {
+  $price-margin-sm: 7px;
+  $price-margin-md: 12px;
+  $price-margin-lg: 22px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  font-family: $headingFont;
+  font-size: $font-md;
+  font-weight: $fontMedium;
+  color: $K900;
+
+  // Label/Value
+  &__label {
+    padding-right: 10px;
+    background: $white;
+  }
+  &__value {
+    background: $white;
+    padding-left: 10px;
+    white-space: nowrap;
+  }
+
+  // Types
+  &--header .tui-price__label {
+    font-weight: $fontBold;
+  }
+
+  &--subtotal {
+    position: relative;
+    padding-top: $price-margin-md;
+
+    &:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 1px;
+      background: $K200;
+    }
+
+    .tui-price__label {
+      padding-left: 12px;
+    }
+    .tui-price__value {
+      font-weight: $fontBold;
+    }
+  }
+
+  &--grandtotal {
+    padding-top: $price-margin-lg;
+    padding-bottom: $price-margin-sm;
+    border-top: 1px solid $K200;
+    font-size: $font-xl;
+    font-weight: $fontBold;
+  }
+
+  // Colours
+  &--grey {
+    color: $K400;
+  }
+  &--green {
+    color: $G500;
+  }
+  &--red {
+    color: $R500;
+  }
+  &--primary{
+    color: $B500;
+  }
+
+  // Spacing
+  & + & {
+    margin-top: $price-margin-sm;
+  }
+
+  &--item + &--subtotal {
+    margin-top: $price-margin-md;
+  }
+
+  &--grandtotal + &,
+  & + &--grandtotal,
+  & + &--no-value,
+  &--subtotal + & {
+    margin-top: $price-margin-lg;
+  }
+}

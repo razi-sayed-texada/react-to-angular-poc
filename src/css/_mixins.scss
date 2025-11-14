@@ -1,0 +1,166 @@
+@use "./vars" as *;
+@use "colours" as *;
+
+@mixin ellipsis-mixin() {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+@mixin hidden-input() {
+  z-index: 1;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+
+  &[disabled] {
+    pointer-events: none;
+  }
+}
+
+@mixin radio-button() {
+  transition-duration: 0.25s;
+  padding: 12px;
+
+  border: 1px solid $B500;
+
+  font-family: $headingFont;
+  font-size: 16px;
+  color: $B500;
+  text-align: center;
+  svg path {
+    fill: $B500;
+  }
+
+  &:first-of-type {
+    border-top-left-radius: $borderRadius;
+    border-bottom-left-radius: $borderRadius;
+  }
+  &:not(:first-of-type) {
+    margin-left: -1px;
+    border-left-color: transparent;
+  }
+  &:last-of-type {
+    border-top-right-radius: $borderRadius;
+    border-bottom-right-radius: $borderRadius;
+  }
+
+  &.checked {
+    background-color: $B500;
+    color: $white;
+    svg path {
+      fill: $white;
+    }
+
+    &.low {
+      background-color: $G500;
+      border-color: $G500;
+    }
+    &.moderate {
+      background-color: $Y500;
+      border-color: $Y500;
+    }
+    &.critical {
+      background-color: $R500;
+      border-color: $R500;
+    }
+  }
+
+  &:hover:not(.checked):not([disabled]):not([aria-disabled="true"]) {
+    background-color: rgba($B500, 0.15);
+
+    &.low {
+      background-color: rgba($G500, 0.15);
+      color: $G500;
+    }
+    &.moderate {
+      background-color: rgba($Y500, 0.15);
+      color: $Y500;
+    }
+    &.critical {
+      background-color: rgba($R500, 0.15);
+      color: $R500;
+    }
+  }
+
+  &[disabled],
+  &[aria-disabled="true"] {
+    outline: none;
+
+    label {
+      color: $K400;
+    }
+
+    &.checked {
+      z-index: 1;
+      background-color: $K400;
+      border-color: $K500;
+      color: $white;
+
+      label {
+        color: $white;
+      }
+
+      &:hover,
+      &:focus,
+      &:active {
+        background-color: $K400;
+        border-color: $K500;
+        color: $white;
+      }
+
+      &.low {
+        background-color: $G500;
+        border-color: $G500;
+      }
+      &.moderate {
+        background-color: $Y500;
+        border-color: $Y500;
+      }
+      &.critical {
+        background-color: $R500;
+        border-color: $R500;
+      }
+    }
+    &:not(.checked) {
+      border-color: $K150;
+      color: $K400;
+      &:hover,
+      &:focus,
+      &:active {
+        border-color: $K150;
+        color: $K400;
+      }
+    }
+  }
+}
+
+@mixin scrollbar-mixin($barColor, $background) {
+  /* for firefox */
+  scrollbar-color: $barColor $background;
+  /* for chrome safari */
+  &::-webkit-scrollbar-track {
+    background-color: $background;
+  }
+
+  &::-webkit-scrollbar {
+    background-color: $background;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: $barColor;
+  }
+}
+
+@mixin small-text-mixin($color) {
+  color: $color;
+  font-size: $font-sm;
+  line-height: 12px;
+  margin-top: 8px;
+}
