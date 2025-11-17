@@ -13,11 +13,10 @@ A base Angular project will require changes to allow for the file extension Reac
 
 ### Packages
 
-*     "@react-spring/web": "10.0.3",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-
-        "@types/react-dom": "19.2.3",
+* `"@react-spring/web": "10.0.3",`
+* `"react": "19.2.0",`
+* `"react-dom": "19.2.0",`
+* `"@types/react-dom": "19.2.3",`
 
 ### tsconfig.json
 
