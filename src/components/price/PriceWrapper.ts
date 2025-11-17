@@ -29,17 +29,15 @@ const containerElementName = 'reactPriceContainer';
 export class ReactPriceWrapperComponent implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
-  private reactRoot: Root | null = null;
+  private reactRoot: Root | null = null; // This is the React component root
   
   protected readonly containerRef = viewChild.required<ElementRef>(containerElementName);
   
   // Provide default values to ensure component renders
   readonly type = input<'header' | 'item' | 'subtotal' | 'grandtotal'>('item');
   readonly color = input<'green' | 'red' | 'primary'>();
-  readonly label = input<string>('Sample Price'); // Default label
-  readonly value = input<number | string>(99.99); // Default value
-  
-  readonly priceClick = output<void>();
+  readonly label = input<string>('Sample Price');
+  readonly value = input<number | string>(99.99);
 
   constructor() {
     effect(() => {
@@ -72,10 +70,6 @@ export class ReactPriceWrapperComponent implements AfterViewInit {
       this.reactRoot = null;
     }
   }
-
-  private handlePriceClick = (): void => {
-    this.priceClick.emit();
-  };
 
   private render(): void {
     if (!this.reactRoot || !isPlatformBrowser(this.platformId)) return;
